@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.local/
+.env*
+*.log
+.DS_Store
+*.sqlite*
+*.db*
+*.xlsx
+*.docx
+*.pdf
+*.zip
+backups/
+coverage/
+exports/

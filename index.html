@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="app-build" content="20261102-ui60"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f1e8"><title>配镜助手 · 儿童青少年选镜指南</title>
+<meta name="description" content="面向3至17岁儿童青少年，根据专业验光处方、日常需求和预算，比较镜片与镜架，整理到店核对清单。">
+<link rel="preload" href="assets/editorial-serif-ui11.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/illustrations/family-hero.webp?v=20261102-ui60" as="image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css?v=20261102-ui60">
+<link rel="stylesheet" href="assets/youth.css?v=20261102-ui60">
+<script>
+/* 入口页是唯一不受 ?v= 控制的资源：浏览器或 CDN 一旦缓存了旧 HTML，子资源再新也只会按旧页面加载旧一套。
+   这里用带时间戳的 version.json 比对构建号，发现线上比当前 HTML 新就带参数重载一次。
+   同一目标版本只在本次会话里重载一次，避免旧缓存持续存在时反复刷新。 */
+(function () {
+  try {
+    var meta = document.querySelector('meta[name="app-build"]');
+    var local = meta ? meta.content : '';
+    if (!local || !window.fetch) return;
+    fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        var online = data && data.version;
+        if (!online || online === local) return;
+        var key = 'app-build-reload:' + online;
+        if (sessionStorage.getItem(key)) return;
+        sessionStorage.setItem(key, '1');
+        var url = new URL(location.href);
+        url.searchParams.set('v', online);
+        location.replace(url.toString());
+      })
+      .catch(function () {});
+  } catch (e) {}
+})();
+</script>
+</head><body data-current-step="1">
+<div role="note" style="background:#244d46;color:#fff;font:13px/1.55 system-ui;padding:7px 16px;text-align:center">开源体验版　·　请使用示例数据，标价仅供演示。模型服务默认关闭，结果不能代替专业验配。</div>
+<a href="#stage" class="skip-link">跳到填写区域</a>
+<header class="site-header"><div class="header-inner">
+<button class="brand" id="btnHome" type="button" aria-label="配镜助手，返回基本信息">
+<svg viewBox="0 0 48 28" width="42" height="26" aria-hidden="true"><path d="M3 9.5C3 6 7 4.5 12 4.5s9 1.5 9 5v6c0 5-4 8-9 8s-9-3-9-8v-6Zm24 0c0-3.5 4-5 9-5s9 1.5 9 5v6c0 5-4 8-9 8s-9-3-9-8v-6ZM21 12c2-2 4-2 6 0" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+<span>配镜助手<small>儿童青少年选镜指南</small></span></button>
+<div class="header-actions"><button class="link-button" type="button" id="btnExample" disabled>查看方案示例<span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" focusable="false"><path d="M6 18 18 6M9 6h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
+</div></header>
+<main class="experience" id="experience">
+<aside class="editorial" id="hero" aria-label="配镜介绍">
+<div class="editorial-copy"><p class="eyebrow">A CLEARER EVERYDAY</p><h1 id="editorialTitle"><span>陪伴成长，</span><span>从看清开始。</span></h1><p class="editorial-description" id="editorialDescription">为孩子选眼镜，一起看看度数、日常需要和预算。</p></div>
+<figure class="editorial-image"><img src="assets/illustrations/family-hero.webp?v=20261102-ui60" alt="家长陪伴儿童与青少年一起了解眼镜的生活场景示意" width="1200" height="900" fetchpriority="high" decoding="async"><figcaption><span>陪伴成长，也看见日常。</span><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor"/><path d="m11 21 10-10M11 11h10v10" fill="none" stroke="currentColor"/></svg></figcaption></figure>
+</aside>
+<section class="flow-shell" aria-label="填写配镜信息">
+<div class="flow-top"><span id="flowCaption">你的配镜方案</span><span id="stepCount" aria-hidden="true">01 <i>/ 04</i></span></div>
+<nav class="stepper" id="stepper" aria-label="配镜步骤">
+<button class="step is-active" type="button" data-step="1" aria-current="step"><i aria-hidden="true">1</i><span>基本信息</span></button><button class="step" type="button" data-step="2" disabled><i aria-hidden="true">2</i><span>验光数据</span></button><button class="step" type="button" data-step="3" disabled><i aria-hidden="true">3</i><span>需求预算</span></button><button class="step" type="button" data-step="4" disabled><i aria-hidden="true">4</i><span>参考方案</span></button>
+</nav>
+<div class="edit-return" id="editReturn" hidden><span id="editReturnText">原来的搭配已保留，可以随时返回。</span><button class="text-button" id="btnReturnToResult" type="button">返回当前方案</button></div>
+<div id="dataStatus" class="load-status" role="status">正在加载资料…</div><div id="formErrors" class="form-errors" role="alert" hidden></div>
+<div class="stage" id="stage" tabindex="-1"><section class="panel step-panel" data-panel="1" aria-labelledby="basicTitle">
+<div class="panel-head"><h2 id="basicTitle" tabindex="-1">先了解使用者</h2><p>适用于 3–17 岁儿童青少年。</p></div>
+<div class="field-grid">
+<label class="field"><span class="label">年龄 <em>必填</em></span><span class="input-wrap"><input id="age" type="number" min="3" max="17" inputmode="numeric" placeholder="例如 12" required><span class="unit">岁</span></span></label>
+<div class="field"><span class="label" id="genderLabel">性别 <em>选填</em></span><div class="segmented gender-choices" data-group="gender" role="group" aria-labelledby="genderLabel"><button type="button" data-value="boy" aria-pressed="false">男孩</button><button type="button" data-value="girl" aria-pressed="false">女孩</button></div></div>
+<label class="field" id="addField" hidden><span class="label">下加光 ADD <em>有处方值再填</em></span><span class="input-wrap"><input id="add" type="number" min="0.5" max="3.5" step="0.25" inputmode="decimal" placeholder="例如 1.50"><span class="unit">D</span></span></label>
+</div>
+<div id="minorFields" class="is-collapsed" aria-hidden="true"><div class="minor-inner">
+<div class="field"><span class="label" id="firstPairLabel">是否首次配镜</span><div class="segmented" data-group="firstPair" role="group" aria-labelledby="firstPairLabel" aria-describedby="firstPairHint"><button type="button" data-value="yes" aria-pressed="false">首次</button><button type="button" data-value="no" aria-pressed="false">配过</button></div><p class="hint" id="firstPairHint">首次配镜未散瞳或不清楚时，本工具暂不生成搭配；已散瞳仍需确认最终配镜处方。</p></div>
+<div class="field is-field-hidden" id="dilateField"><span class="label" id="dilateLabel">本次是否散瞳</span><div class="segmented" data-group="dilated" role="group" aria-labelledby="dilateLabel"><button type="button" data-value="yes" aria-pressed="false">已散瞳</button><button type="button" data-value="no" aria-pressed="false">未散瞳</button><button type="button" data-value="unknown" class="is-on" aria-pressed="true">不清楚</button></div></div>
+<div class="field"><span class="label" id="prescribedDesignLabel">医生或验光师建议的镜片</span><div class="segmented design-choices" data-group="prescribedDesign" role="group" aria-labelledby="prescribedDesignLabel" aria-describedby="prescribedDesignHint"><button type="button" data-value="unknown" class="is-on" aria-pressed="true">未指定</button><button type="button" data-value="single" aria-pressed="false">普通镜片</button><button type="button" data-value="defocus" aria-pressed="false">减缓近视加深的镜片</button></div><select id="prescribedDesign" hidden aria-hidden="true" tabindex="-1"><option value="unknown">未指定</option><option value="single">普通镜片</option><option value="defocus">减缓近视加深的镜片</option></select><p class="hint" id="prescribedDesignHint">按已给出的建议选择，不清楚就选“未指定”。</p></div></div></div>
+<div class="panel-actions"><button class="btn btn-primary" type="button" data-next="2">下一步</button></div>
+</section>
+<section class="panel step-panel" data-panel="2" hidden aria-labelledby="rxTitle">
+<div class="panel-head"><h2 id="rxTitle" tabindex="-1">填入验光单</h2><p>先上传验光单照片，识别后核对；也可以在下方手动填写。</p></div>
+<div class="upload-zone" id="uploadZone"><input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" hidden><span class="upload-heading">上传验光单，少填几步</span><button class="btn btn-primary" id="btnPickFile" type="button">选择验光单图片</button><span class="upload-caption" id="uploadHint" role="status">也可把图片拖到这里 · JPG / PNG / WebP，20MB 以内</span><span class="upload-caption">识别度数、散光、轴位和瞳距，确认后填入</span>
+<div id="imageConfirm" hidden><img id="imagePreview" alt="待识别验光单的本机预览"><p class="hint">图片将发送到在线识别服务。请先遮盖姓名、联系方式和编号。</p><label class="checkline"><input id="imageConsent" type="checkbox"><span>我已检查图片，同意发送识别</span></label><div class="inline-actions"><button class="btn btn-primary" id="btnRecognize" type="button" disabled>开始识别</button><button class="btn btn-ghost" id="btnCancelImage" type="button">取消</button></div></div>
+<div id="uploadStatus" role="status" hidden></div><div id="ocrCandidate" hidden></div></div>
+<p class="manual-rx-caption">核对识别结果，或手动填写 · 近视为负，远视为正，无散光填 0</p><div class="rx-grid"><div class="rx-card"><div class="rx-head"><span class="rx-eye">左眼</span><span class="rx-code">L / OS</span></div>
+<label class="field"><span class="label">球镜 S <em>必填</em></span><span class="input-wrap"><input id="lSph" type="text" inputmode="decimal" autocomplete="off" placeholder="-2.25" required><button class="sign-btn" type="button" data-sign="lSph" aria-label="切换左眼球镜正负号">±</button><span class="unit">D</span></span></label>
+<label class="field"><span class="label">柱镜 C</span><span class="input-wrap"><input id="lCyl" type="text" inputmode="decimal" placeholder="无散光填 0"><button class="sign-btn" type="button" data-sign="lCyl" aria-label="切换左眼柱镜正负号">±</button><span class="unit">D</span></span></label>
+<label class="field"><span class="label">轴位 A</span><span class="input-wrap"><input id="lAxis" type="number" min="0" max="180" inputmode="numeric" placeholder="有散光时必填"><span class="unit">°</span></span></label></div>
+<div class="rx-card"><div class="rx-head"><span class="rx-eye">右眼</span><span class="rx-code">R / OD</span></div>
+<label class="field"><span class="label">球镜 S <em>必填</em></span><span class="input-wrap"><input id="rSph" type="text" inputmode="decimal" autocomplete="off" placeholder="-2.50" required><button class="sign-btn" type="button" data-sign="rSph" aria-label="切换右眼球镜正负号">±</button><span class="unit">D</span></span></label>
+<label class="field"><span class="label">柱镜 C</span><span class="input-wrap"><input id="rCyl" type="text" inputmode="decimal" placeholder="无散光填 0"><button class="sign-btn" type="button" data-sign="rCyl" aria-label="切换右眼柱镜正负号">±</button><span class="unit">D</span></span></label>
+<label class="field"><span class="label">轴位 A</span><span class="input-wrap"><input id="rAxis" type="number" min="0" max="180" inputmode="numeric" placeholder="有散光时必填"><span class="unit">°</span></span></label></div></div>
+<label class="field pd-field"><span class="label">两眼瞳距 PD <em>选填</em></span><span class="input-wrap"><input id="pd" type="number" min="40" max="80" step="0.5" inputmode="decimal" placeholder="例如 64" aria-describedby="pdHint"><span class="unit">mm</span></span><span class="hint" id="pdHint">识别到验光单中的 PD 后会一起填入；也可以手动补充，不清楚可留空。</span></label>
+<details class="fold supplemental-inputs" id="extraFittingFold"><summary>补充验配信息（选填）</summary><section class="supplemental-section" aria-labelledby="extraHistoryTitle"><h3 id="extraHistoryTitle">上次验光记录</h3><div class="field-grid">
+<label class="field"><span class="label">距上次验光</span><span class="input-wrap"><input id="lastMonths" type="number" min="1" max="60" inputmode="numeric"><span class="unit">月</span></span></label>
+<label class="field"><span class="label">上次左眼度数</span><span class="input-wrap"><input id="lastSphL" type="text" inputmode="decimal" placeholder="近视填 -175，远视填 +175" aria-describedby="historyDegreeHint"><span class="unit">度</span></span></label>
+<label class="field"><span class="label">上次右眼度数</span><span class="input-wrap"><input id="lastSphR" type="text" inputmode="decimal" placeholder="近视填 -200，远视填 +200" aria-describedby="historyDegreeHint"><span class="unit">度</span></span></label>
+</div><p class="hint" id="historyDegreeHint">例如近视 175 度填 -175，远视 175 度填 +175。也支持照抄验光单上的 -1.75；不清楚可以留空。</p></section><section class="supplemental-section" aria-labelledby="extraGeometryTitle"><h3 id="extraGeometryTitle">单眼瞳距与目标镜架尺寸</h3><p class="hint">按验光单填写左右眼远用瞳距；按镜架标记填写尺寸。没有数据时可留空。</p><div class="field-grid">
+<label class="field"><span class="label">右眼远用瞳距</span><span class="input-wrap"><input id="pdRight" type="number" min="15" max="45" step="0.5" inputmode="decimal"><span class="unit">mm</span></span></label>
+<label class="field"><span class="label">左眼远用瞳距</span><span class="input-wrap"><input id="pdLeft" type="number" min="15" max="45" step="0.5" inputmode="decimal"><span class="unit">mm</span></span></label>
+<label class="field"><span class="label">目标框镜圈宽 A</span><span class="input-wrap"><input id="frameA" type="number" min="20" max="80" step="0.5" inputmode="decimal" placeholder="例如：镜圈宽 48"><span class="unit">mm</span></span></label>
+<label class="field"><span class="label">目标框鼻梁距 DBL</span><span class="input-wrap"><input id="frameDBL" type="number" min="5" max="35" step="0.5" inputmode="decimal" placeholder="例如：鼻梁距 16"><span class="unit">mm</span></span></label>
+</div><p class="hint">填入目标框尺寸后，可查看对应的水平移心参考。</p></section>
+<section class="supplemental-section" aria-labelledby="extraMaterialTitle"><h3 id="extraMaterialTitle">验配人员的镜片材料建议</h3><p class="hint">按验配人员的材料建议选择，未提及材料时选“未指定”。</p><div class="segmented" data-group="lensMaterial" role="group" aria-label="验配人员建议的镜片材料"><button type="button" data-value="unknown" class="is-on" aria-pressed="true">未指定</button><button type="button" data-value="impact" aria-pressed="false">PC / Trivex</button><button type="button" data-value="resin" aria-pressed="false">普通树脂</button></div></section>
+<section class="supplemental-section" aria-labelledby="extraVisionTitle"><h3 id="extraVisionTitle">视力记录</h3><div class="field-grid">
+<label class="field"><span class="label">左眼小数视力</span><span class="input-wrap"><input id="lVa" type="number" min="0" max="2" step="0.1" placeholder="如 1.0"></span></label><label class="field"><span class="label">右眼小数视力</span><span class="input-wrap"><input id="rVa" type="number" min="0" max="2" step="0.1" placeholder="如 1.0"></span></label><label class="field"><span class="label">记录类型</span><select id="vaType"><option value="unknown">不清楚</option><option value="current">戴当前眼镜的视力</option><option value="best">专业测得的最佳矫正视力</option><option value="unaided">裸眼视力</option></select></label></div><p class="hint">五分记录如 4.9 请先核对换算。</p></section></details>
+<div class="record-confirmation"><label class="checkline"><input id="professionalConfirmed" type="checkbox"><span>这些数据已经医生或验光师确认可用于配镜（必选）</span></label><p class="hint">核对验光数据后勾选；修改数值后重新确认。</p></div>
+<div class="panel-actions"><button class="btn btn-ghost" type="button" data-next="1">上一步</button><button class="btn btn-primary" type="button" data-next="3">下一步</button></div>
+</section>
+<section class="panel step-panel" data-panel="3" hidden aria-labelledby="budgetTitle"><div class="panel-head"><h2 id="budgetTitle" tabindex="-1">预算与日常需求</h2></div>
+<label class="field budget-field"><span class="label">整副预算 <em>必填</em></span><span class="input-wrap"><span class="unit unit-lead">¥</span><input id="budget" type="number" min="100" max="20000" inputmode="numeric" placeholder="例如 1500" required></span></label>
+<div class="budget-presets"><button type="button" data-budget="500">500</button><button type="button" data-budget="800">800</button><button type="button" data-budget="1500">1500</button><button type="button" data-budget="2500">2500</button><button type="button" data-budget="4000">4000</button></div>
+<div class="field"><span class="label" id="scenesLabel">主要场景 <em>可多选</em></span><div class="chips" data-group="scenes" role="group" aria-labelledby="scenesLabel"><button type="button" data-value="study" aria-pressed="false">日常 / 上课</button><button type="button" data-value="screen" aria-pressed="false">屏幕</button><button type="button" data-value="reading" aria-pressed="false">阅读</button><button type="button" data-value="outdoor" aria-pressed="false">户外</button><button type="button" data-value="sport" aria-pressed="false">体育运动</button></div></div>
+<details class="fold" id="preferencesFold"><summary>补充偏好或不适（选填）</summary><div class="field" id="framePrefField"><span class="label" id="prefLabel">镜架偏好</span><div class="segmented" data-group="framePref" role="group" aria-labelledby="prefLabel"><button type="button" data-value="light" aria-pressed="false">轻便</button><button type="button" data-value="style" aria-pressed="false">金属款式</button><button type="button" data-value="texture" aria-pressed="false">板材质感</button><button type="button" data-value="cheap" aria-pressed="false">实惠</button></div></div>
+<div class="field"><span class="label" id="paletteLabel">喜欢的镜框配色</span><div class="segmented" data-group="palette" role="group" aria-labelledby="paletteLabel" aria-describedby="paletteHint"><button type="button" data-value="auto" class="is-on" aria-pressed="true">帮我选</button><button type="button" data-value="classic" aria-pressed="false">经典深色</button><button type="button" data-value="soft" aria-pressed="false">柔和浅色</button></div><p class="hint" id="paletteHint">“帮我选”会参考性别预选配色；也可以直接选孩子喜欢的颜色。图片随配色变化，材质结合活动、预算与佩戴偏好选择。</p></div>
+<div class="field"><span class="label" id="frameShapeLabel">喜欢的框型</span><div class="segmented" data-group="frameShape" role="group" aria-labelledby="frameShapeLabel"><button type="button" data-value="auto" class="is-on" aria-pressed="true">帮我选</button><button type="button" data-value="round" aria-pressed="false">圆润款</button><button type="button" data-value="angular" aria-pressed="false">方圆款</button></div><p class="hint">同一种材质可比较不同框型，试戴时一起比较尺寸、鼻梁贴合与整副重量。</p></div>
+<div class="field-grid">
+<label class="field"><span class="label">脸宽自估（选填）</span><select id="faceWidth"><option value="unknown">不清楚</option><option value="narrow">偏窄</option><option value="standard">标准</option><option value="wide">偏宽</option></select></label>
+<label class="field"><span class="label">脸型参考（选填）</span><select id="faceShape"><option value="unknown">不清楚</option><option value="round">偏圆</option><option value="angular">棱角较明显</option><option value="oval">偏椭圆</option></select></label>
+<label class="field"><span class="label">外观重要程度</span><select id="appearancePriority"><option value="balanced">舒适与外观兼顾</option><option value="high">较看重外观</option><option value="low">以舒适实用为主</option></select></label>
+</div><details class="fold"><summary>有旧眼镜，填写镜腿标记（选填）</summary><p class="hint">例如 48□16–135。这是旧镜尺寸，可用于试戴时对照。</p><div class="field-grid">
+<label class="field"><span class="label">旧镜镜圈宽</span><input id="oldFrameA" type="number" min="20" max="80" step="0.5" placeholder="48"></label>
+<label class="field"><span class="label">旧镜鼻梁距</span><input id="oldFrameDBL" type="number" min="5" max="35" step="0.5" placeholder="16"></label>
+<label class="field"><span class="label">旧镜镜腿长</span><input id="oldTemple" type="number" min="80" max="180" placeholder="135"></label>
+</div></details>
+<div class="field"><span class="label" id="symptomLabel">不适情况</span><div class="chips" data-group="symptoms" role="group" aria-labelledby="symptomLabel"><button type="button" data-value="near-fatigue" aria-pressed="false">看近酸胀</button><button type="button" data-value="headache" aria-pressed="false">戴镜头痛</button></div></div><label class="checkline"><input type="checkbox" id="metalAllergy"><span>戴金属镜架曾出现过敏</span></label></details>
+<div class="panel-actions"><button class="btn btn-ghost" type="button" data-next="2">上一步</button><button class="btn btn-primary" id="btnCompute" type="button" disabled>查看参考方案</button></div></section>
+<section class="step-panel result-panel" data-panel="4" hidden><div id="resultRoot"></div></section>
+</div>
+</section></main>
+<footer class="site-footer"><span>为成长中的每一天，选一副合适的眼镜。</span><span>儿童青少年 · 配镜助手</span></footer>
+<template id="toolInfo"><p>配镜助手帮助家长理解验光单、比较镜片与费用，并按年龄、验光数据和偏好整理搭配。自由追问和图片识别使用在线AI服务。</p><p>图片只有在你确认后才发送识别；请遮盖姓名、电话与编号。追问会发送本次年龄、验光参数、预算、搭配和近期问题。刷新页面会清空当前填写。</p><p>镜架与场景图片为AI制作的款式示意。</p></template>
+<div class="toast" id="feedbackToast" role="status" aria-live="polite" hidden><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m4 10 4 4 8-8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span></span></div>
+<dialog id="preflightDialog" class="preflight-dialog" aria-labelledby="preflightTitle" aria-describedby="preflightMessages">
+<button type="button" class="preflight-close" id="btnClosePreflight" aria-label="关闭提示">×</button>
+<h2 id="preflightTitle"></h2><ul id="preflightMessages"></ul>
+<div class="preflight-actions"><button type="button" class="btn btn-ghost" id="btnDismissPreflight">暂不继续</button><button type="button" class="btn btn-primary" id="btnResolvePreflight" autofocus>返回填写</button></div>
+</dialog>
+<script src="js/config.js?v=20261102-ui60"></script><script src="js/sdk-loader.js?v=20261102-ui60"></script><script src="js/kb.js?v=20261102-ui60"></script><script src="js/rules.js?v=20261102-ui60"></script><script src="js/llm.js?v=20261102-ui60"></script><script src="js/ui.js?v=20261102-ui60"></script><script src="js/youth.js?v=20261102-ui60"></script><script src="js/data-loader.js?v=20261102-ui60"></script><script src="js/data/image-tiles.js?v=20261102-ui60"></script><script src="js/app.js?v=20261102-ui60"></script>
+</body></html>
